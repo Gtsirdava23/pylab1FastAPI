@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Сайт-візитка студента</p>
+        <h1>{{ student.name }}</h1>
+        <p class="lead">
+            Студент групи <strong>{{ student.group }}</strong>, спеціальність
+            <strong>{{ student.specialty }}</strong>, <strong>{{ student.study_year }}</strong>.
+        </p>
+        <p class="muted">{{ student.motto }}</p>
+
+        <div class="actions">
+            <a class="button button-primary" href="{{ url_for('about_page') }}">Детальніше про студента</a>
+            <a class="button button-secondary" href="{{ url_for('wish_form') }}">Залишити побажання</a>
+        </div>
+    </div>
+
+    <aside class="profile-card">
+        <h2>Короткі відомості</h2>
+        <div class="stats-grid">
+            {% for item in summary_items %}
+            <div class="stat-card">
+                <span>{{ item.label }}</span>
+                <strong>{{ item.value }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </aside>
+</section>
+
+<section class="section-card">
+    <div class="section-heading">
+        <p class="eyebrow">Що демонструє лабораторна робота</p>
+        <h2>Основні можливості застосунку</h2>
+    </div>
+
+    <div class="feature-grid">
+        {% for item in feature_cards %}
+        <article class="feature-card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

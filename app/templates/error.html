@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-card error-card">
+    <p class="eyebrow">Службове повідомлення</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ detail }}</p>
+    <p class="status-pill">Код відповіді: {{ status_code }}</p>
+
+    <div class="form-actions">
+        <a class="button button-primary" href="{{ url_for('home_page') }}">На головну сторінку</a>
+        <a class="button button-secondary" href="{{ url_for('wish_form') }}">До форми побажань</a>
+    </div>
+</section>
+{% endblock %}

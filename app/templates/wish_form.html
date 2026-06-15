@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-card">
+    <div class="section-heading">
+        <p class="eyebrow">POST-форма</p>
+        <h1>Написати побажання студенту</h1>
+        <p class="lead">
+            Форма надсилає дані методом <strong>POST</strong> на сервер, після чого результат відображається у шаблоні.
+        </p>
+    </div>
+
+    <form class="wish-form" method="post" action="{{ url_for('submit_wish') }}">
+        <div class="form-grid">
+            <label class="form-field">
+                <span>Ім'я відвідувача</span>
+                <input
+                    type="text"
+                    name="visitor_name"
+                    maxlength="40"
+                    value="{{ form_data.visitor_name }}"
+                    placeholder="Наприклад, Марія"
+                    required
+                >
+                {% if errors.visitor_name %}
+                <small class="error-text">{{ errors.visitor_name }}</small>
+                {% endif %}
+            </label>
+
+            <label class="form-field">
+                <span>Хто ви для студента</span>
+                <select name="relation">
+                    {% for option in relation_options %}
+                    <option value="{{ option.value }}" {% if form_data.relation == option.value %}selected{% endif %}>
+                        {{ option.label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% if errors.relation %}
+                <small class="error-text">{{ errors.relation }}</small>
+                {% endif %}
+            </label>
+        </div>
+
+        <label class="form-field">
+            <span>Побажання</span>
+            <textarea
+                name="message"
+                rows="6"
+                maxlength="280"
+                placeholder="Напишіть коротке побажання студентові..."
+                required
+            >{{- form_data.message -}}</textarea>
+            {% if errors.message %}
+            <small class="error-text">{{ errors.message }}</small>
+            {% endif %}
+        </label>
+
+        <label class="form-field">
+            <span>Рівень підтримки</span>
+            <select name="rating">
+                {% for option in rating_options %}
+                <option value="{{ option }}" {% if form_data.rating|int == option %}selected{% endif %}>
+                    {{ option }}/5
+                </option>
+                {% endfor %}
+            </select>
+            {% if errors.rating %}
+            <small class="error-text">{{ errors.rating }}</small>
+            {% endif %}
+        </label>
+
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Надіслати побажання</button>
+            <a class="button button-secondary" href="{{ url_for('home_page') }}">Повернутися на головну</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

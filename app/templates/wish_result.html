@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-card result-card">
+    <div class="section-heading">
+        <p class="eyebrow">Результат обробки форми</p>
+        <h1>Побажання успішно надіслано</h1>
+        <p class="lead">{{ personalized_reply }}</p>
+    </div>
+
+    <div class="detail-grid">
+        <article class="detail-card">
+            <h2>Дані з форми</h2>
+            <ul class="clean-list">
+                <li><strong>Ім'я:</strong> {{ wish.visitor_name }}</li>
+                <li><strong>Статус відвідувача:</strong> {{ relation_label }}</li>
+                <li><strong>Рівень підтримки:</strong> {{ wish.rating }}/5, {{ rating_label }}</li>
+            </ul>
+        </article>
+
+        <article class="detail-card detail-card-wide">
+            <h2>Текст побажання</h2>
+            <blockquote class="wish-quote">{{ wish.message }}</blockquote>
+        </article>
+    </div>
+
+    <div class="form-actions">
+        <a class="button button-primary" href="{{ url_for('wish_form') }}">Надіслати ще одне побажання</a>
+        <a class="button button-secondary" href="{{ url_for('about_page') }}">Перейти на сторінку «Про студента»</a>
+    </div>
+</section>
+{% endblock %}

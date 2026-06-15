@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-card">
+    <div class="section-heading">
+        <p class="eyebrow">Розширена інформація</p>
+        <h1>Про студента</h1>
+        <p class="lead">
+            Ця сторінка демонструє передачу структурованих даних із Python у HTML-шаблон через context.
+        </p>
+    </div>
+
+    <div class="detail-grid">
+        <article class="detail-card">
+            <h2>Навчальні цілі</h2>
+            <ul class="clean-list">
+                {% for item in about.goals %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="detail-card">
+            <h2>Поточні навички</h2>
+            <ul class="clean-list">
+                {% for item in about.skills %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="detail-card detail-card-wide">
+            <h2>Хобі та зацікавлення</h2>
+            <ul class="clean-list">
+                {% for item in about.hobbies %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+{% endblock %}
